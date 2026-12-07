@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+
+\marginparwidth 0.5in 
+\oddsidemargin 0.25in 
+\evensidemargin 0.25in 
+\marginparsep 0.25in
+\topmargin 0.25in 
+\textwidth=6in
+\textheight=8in
+
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{pgffor}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\begin{document}
+\hfill\vbox{\hbox{Jude Shin}
+		\hbox{CSC 4888-S01}	
+		\hbox{HW 5}	
+		\hbox{\today}}\par
+
+\bigskip
+\centerline{\Large\bf Classification and Regression: Height Maps}\par
+\bigskip
+
+\section{Explanation}
+
+The first section was just basic dataset prep, where the images, heights and labels were all loaded into different numpy arrays.
+The height file was normalized and the dataset was then split with 90\% training and the other 10\% testing.
+During the training of both models, a 10\% validation set was split again on that 90\% training set for per-epoch metrics.
+We didn't use the first 10\% testing data until the very end.
+The first Sequential model was constructed without Flatten or Dense layers, and had 3, 3x3 kernels, each with twice the number of filters as the previous one.
+The second Sequential model was basically the same, except the last Conv2D layer used a linear activation function instead of a sigmoid activation function.
+The first model creates almost a mask (because of the sigmoid function), mapping every pixel to either a tree or the floor.
+The second one is more a per pixel  height regression, where it estimates the continuous height value.
+
+\subsection{Problems}
+
+The only problem that I faced was that one of the labels and heights that were plotted looked like they were blank.
+This only happened when I was taking a look at the model predictions.
+I think this was an issue with running it in google colab (I have had issues with older cashed plots before).
+
+\section{Discussion Questions}
+
+\begin{enumerate}
+	\item Describe and analyze the performance of both models.
+		Are you seeing underfitting or overfitting (or both)?
+
+		{\it For the first model, when training, the last epoch had a per-batch average validation loss of 0.2766 and an average validation accuracy of 0.8830. When evaluating the model on the test data, the test loss was 0.2550 and the test accuracy was 0.8946. I think this means the model is doing well at generalizing the data. It would be concerning the performance on the training data was significantly higher than the performance on the testing data (a sign of overfitting). I would like the loss to be slightly lower though.}
+		{\it For the regression model, the average validation loss on the last epoch was 0.0223, with the testing loss being 0.210. I am more pleased with the loss of this model, however, there is a slight overfitting that is occuring, but nothing that is too concerning.}
+
+	\item What would be your next step to try to improve the performance of your models?
+
+		{\it I would probably try and perform some sort of hyperparameter sweep over the learning rate and model architecture. I would average a couple runs (possibly 10 to 50 runs) and plot their average loss and accuracy with different learning rates and model architectures to see which one performs the best. For example for both CNN models, I would create a plot where the x axis represents a range of learning rates from 0 to 0.01, and the y axis would range from 0.0 to 1.0. Two lines would be plotted: the loss and the accuracy.}
+
+\end{enumerate}
+
+\section{Sources Used}
+
+Most of the syntax around CNNs came from Lab 11.03: Convolutional Neural Network Cats.
+I didn't really need the documentation for the libraries that we used because we have been doing this for so long now.
+
+\end{document}
